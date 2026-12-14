@@ -6,6 +6,8 @@ function M.get(c, _)
   local theme = {
     WinBarSpecial = { fg = c.blue },
     FzfLuaBorder = { link = "FloatBorder" },
+    FzfLuaHeaderText = { fg = c.blue },
+    FzfLuaBufFlagCur = { fg = c.blue },
   }
 
   return theme

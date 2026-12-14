@@ -175,6 +175,9 @@ function M.get(c, o)
     -- Just
     ["@function.just"] = { link = "Function" },
     ["@function.call.just"] = { link = "@variable.parameter" },
+
+    -- Python
+    ["@lsp.type.namespace.python"] = { link = "Normal" },
   }
 
   -- Monochrome: italic fields/properties to distinguish from comments.
@@ -182,6 +185,7 @@ function M.get(c, o)
     theme["@variable.member"] = { fg = c.light_blue, italic = true }
     theme["@property"] = { fg = c.cyan, italic = true }
     theme["@punctuation.bracket"] = { fg = c.bracket }
+    theme["@keyword.function.python"] = { link = "Keyword" }
   end
 
   return theme

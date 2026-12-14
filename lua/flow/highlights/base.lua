@@ -39,7 +39,7 @@ function M.get(c, o)
     VertSplit = { fg = c.fg_vsplit }, -- The column separating vertically split windows.
     WinSeparator = { link = "VertSplit" }, -- The column separating split windows.
     Border = { bg = c.transparent, fg = c.fg_border, bold = true }, -- Transparent border for plugin UIs
-    FloatBorder = { bg = c.transparent, fg = c.fg_border }, -- Border of floating windows, like completion.
+    FloatBorder = { bg = c.bg_float, fg = c.fg_border == c.bg and c.bg_float or c.fg_border }, -- Border of floating windows, like completion.
 
     -- Cursors
     -- NOTE: these highlights groups are superseeded by the terminal colors used. For example,
@@ -65,7 +65,7 @@ function M.get(c, o)
     CurSearch = { bg = (not is_dark and c.Fluo.dark) or c.Fluo.light, fg = c.bg_visual }, -- Used for highlighting a search pattern under the cursor (see 'hlsearch').
     Substitute = { link = "IncSearch" }, -- |:substitute| replacement text highlighting.
 
-    Visual = { bg = c.bg_visual }, -- Visual mode selection.
+    Visual = { bg = c.bg_visual, fg = c.fg }, -- Visual mode selection.
     VisualNOS = { bg = c.to_check }, -- visual mode selection when vim is "Not Owning the Selection".
 
     -- Messages
@@ -89,22 +89,12 @@ function M.get(c, o)
     qfSeparator = { link = "qfLineNr" }, -- Separator between quickfix line number and filename.
 
     -- Spelling
-    SpellBad = {
-      fg = is_aggressive_spell and c.error or c.comment,
+    SpellBad = vim.tbl_extend("force", {
       undercurl = true,
-    }, -- Word that is not recognized by the spellchecker. |spell| Combined with the highlighting used otherwise.
-    SpellCap = {
-      fg = is_aggressive_spell and c.warning or c.comment,
-      undercurl = true,
-    }, -- Word that should start with a capital. |spell| Combined with the highlighting used otherwise.
-    SpellLocal = {
-      fg = is_aggressive_spell and c.info or c.comment,
-      undercurl = true,
-    }, -- Word that is recognized by the spellchecker as one that is used in another region. |spell| Combined with the highlighting used otherwise.
-    SpellRare = {
-      fg = is_aggressive_spell and c.hint or c.comment,
-      undercurl = true,
-    }, -- Word that is recognized by the spellchecker as one that is hardly ever used.  |spell| Combined with the highlighting used otherwise.
+    }, is_aggressive_spell and { fg = c.error } or {}), -- Word that is not recognized by the spellchecker.
+    SpellCap = { link = "SpellBad" }, -- Word that should start with a capital.
+    SpellLocal = { link = "SpellBad" }, -- Word that is recognized by the spellchecker as one that is used in another region.
+    SpellRare = { link = "SpellBad" }, -- Word that is recognized by the spellchecker as one that is hardly ever used.
 
     -- Misc
     -- I'm not sure where these groups are set.
@@ -118,6 +108,8 @@ function M.get(c, o)
     -- Netrw
     netrwClassify = { link = "Keyword" },
     netrwHelpCmd = { fg = c.fluo },
+
+    bibType = { fg = c.purple },
 
     -- Flow Base Groups - Semantic groups for consistent UI across plugins
     -- Headers and titles used by plugin UIs
@@ -174,6 +166,8 @@ function M.get(c, o)
     theme.FlowKindReference = { fg = c.grey[8] }
     theme.FlowKindTypeParameter = { fg = c.grey[8] }
     theme.FlowKindType = { fg = c.light_blue }
+
+    theme.bibType = { fg = c.bracket }
   end
 
   return theme
