@@ -1,4 +1,5 @@
-*flow.nvim.txt*        For Neovim >= 0.8.0       Last change: 2026 February 17
+*flow.nvim.txt*
+                          For Neovim >= 0.8.0    Last change: 2026 December 14
 
 ==============================================================================
 Table of Contents                                *flow.nvim-table-of-contents*
@@ -36,26 +37,25 @@ VARIANTS                                        *flow.nvim-🌊-flow-variants*
 
 Flow colorscheme family offers two variants:
 
-- `default`: is the original version of the colorscheme providing a wide range
-    of colors. This variant is recommended for people that likes selected colors
-    for every semantic syntax in the UI.
-
+- `default`: is the original version of the colorscheme providing a wide range of
+    colors. This variant is recommended for people that likes selected colors for
+    every semantic syntax in the UI.
 - `mono`: the mono variant desaturates all syntax colors to metallic grey shades
-    with a cool blue hue, while mapping keywords and operators to the selected
-    fluo accent color. Diagnostics also use fluo shades. This variant is
-    recommended for people that want a super focusing environment where the
-    accent color draws attention to what matters most.
+    with a cool blue hue, while mapping keywords and operators to the selected fluo
+    accent color. Diagnostics also use fluo shades. This variant is recommended for
+    people that want a super focusing environment where the accent color draws
+    attention to what matters most.
 
-The variant can be selected by loading the colorscheme with the specific name:
+To variant can be selected by loading the colorscheme with the specific name:
 
 >lua
-    vim.cmd("colorscheme flow")
+     vim.cmd("colorscheme flow")
 <
 
 Or:
 
 >lua
-    vim.cmd("colorscheme flow-mono")
+     vim.cmd("colorscheme flow-mono")
 <
 
 
@@ -165,23 +165,23 @@ SUPPORTED PLUGINS                      *flow.nvim-🌊-flow-supported-plugins*
 Below the list of supported plugins divided by category:
 
 - **Git**: fugitive <https://github.com/tpope/vim-fugitive>, gitsign
-    <https://github.com/lewis6991/gitsigns.nvim>.
+<https://github.com/lewis6991/gitsigns.nvim>.
 - **Completion**: nvim-cmp <https://github.com/hrsh7th/nvim-cmp>, lsp-kind
-    <https://github.com/onsails/lspkind.nvim>.
+<https://github.com/onsails/lspkind.nvim>.
 - **Debug**: nvim-dap <https://github.com/mfussenegger/nvim-dap>.
 - **Coding**: telescope <https://github.com/nvim-telescope/telescope.nvim>,
     treesitter <https://github.com/nvim-treesitter/nvim-treesitter>, ibl
-    <https://github.com/lukas-reineke/indent-blankline.nvim>, oil
-    <https://github.com/stevearc/oil.nvim>, flash
-    <https://github.com/folke/flash.nvim>
+<https://github.com/lukas-reineke/indent-blankline.nvim>, oil
+<https://github.com/stevearc/oil.nvim>, flash
+<https://github.com/folke/flash.nvim>
 - **AI**: avante <https://github.com/yetone/avante.nvim>
 - **Utils**: lazy <https://github.com/folke/lazy.nvim>, mason
-    <https://github.com/williamboman/mason.nvim> trouble
-    <https://github.com/folke/trouble.nvim>, todo-comments
-    <https://github.com/folke/todo-comments.nvim>, which-key
-    <https://github.com/folke/which-key.nvim>, render-markdwon
-    <https://github.com/MeanderingProgrammer/render-markdown.nvim>, mini-hipatterns
-    <https://github.com/echasnovski/mini.hipatterns>
+<https://github.com/williamboman/mason.nvim> trouble
+<https://github.com/folke/trouble.nvim>, todo-comments
+<https://github.com/folke/todo-comments.nvim>, which-key
+<https://github.com/folke/which-key.nvim>, render-markdwon
+<https://github.com/MeanderingProgrammer/render-markdown.nvim>, mini-hipatterns
+<https://github.com/echasnovski/mini.hipatterns>
 - **Base Nvim**: diagnostic, lsp, markdown.
 
 
@@ -190,15 +190,15 @@ EXTRAS                                            *flow.nvim-🌊-flow-extras*
 Flow.nvim provides colorschemes also for the following tools:
 
 - Tmux <https://github.com/tmux/tmux/wiki> at tmux-flow.conf
-    <./extra/eclipse/tmux-flow-pink.conf>.
+<./extra/eclipse/tmux-flow-pink.conf>.
 - Alacritty <https://alacritty.org/> at alacritty-flow.toml
-    <./extra/eclipse/alacritty-flow-pink.toml>.
+<./extra/eclipse/alacritty-flow-pink.toml>.
 - Kitty <https://sw.kovidgoyal.net/kitty/> at kitty-flow.conf
-    <./extra/eclipse/kitty-flow-pink.conf>.
+<./extra/eclipse/kitty-flow-pink.conf>.
 - fzf <https://github.com/junegunn/fzf> at fzf-flow.sh
-    <./extra/eclipse/fzf-flow-pink.sh>.
+<./extra/eclipse/fzf-flow-pink.sh>.
 - ghostty <https://github.com/ghostty-org/ghostty> at ghostty-flow.config
-    <./extra/eclipse/ghostty-flow-pink.config>.
+<./extra/eclipse/ghostty-flow-pink.config>.
 
 To generate extra themes you can use the `Makefile`:
 
