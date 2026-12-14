@@ -214,7 +214,7 @@ function M._apply_opts(default_palette, colors, config)
   end
 
   colors.bg = (config.theme.transparent and default_palette.transparent) or default_palette.grey[3] -- used for theme background
-  colors.fg = (config.theme.style == "dark" and colors.grey[8]) or colors.grey[8]
+  colors.fg = (config.theme.style == "dark" and colors.grey[12]) or colors.grey[8]
 
   -- Borders
   if config.ui.borders == "none" then

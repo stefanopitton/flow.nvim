@@ -31,7 +31,7 @@ function M.get(c, o)
     ["@markup.raw.markdown"] = { fg = c.cyan },
 
     ["@markup.link"] = { fg = c.sky_blue },
-    ["@markup.link.label"] = { link = "Function" },
+    ["@markup.link.label"] = { fg = c.cyan },
     ["@markup.link.label.markdown_inline"] = { link = "@markup.link.label" },
     ["@markup.link.label.symbol"] = { link = "Identifier" },
 

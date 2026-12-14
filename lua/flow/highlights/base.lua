@@ -39,7 +39,7 @@ function M.get(c, o)
     VertSplit = { fg = c.fg_vsplit }, -- The column separating vertically split windows.
     WinSeparator = { link = "VertSplit" }, -- The column separating split windows.
     Border = { bg = c.transparent, fg = c.fg_border, bold = true }, -- Transparent border for plugin UIs
-    FloatBorder = { bg = c.transparent, fg = c.fg_border }, -- Border of floating windows, like completion.
+    FloatBorder = { bg = c.bg_float, fg = c.fg_border == c.bg and c.bg_float or c.fg_border }, -- Border of floating windows, like completion.
 
     -- Cursors
     -- NOTE: these highlights groups are superseeded by the terminal colors used. For example,
@@ -109,6 +109,8 @@ function M.get(c, o)
     netrwClassify = { link = "Keyword" },
     netrwHelpCmd = { fg = c.fluo },
 
+    bibType = { fg = c.purple },
+
     -- Flow Base Groups - Semantic groups for consistent UI across plugins
     -- Headers and titles used by plugin UIs
     FlowHeader = { bg = c.fluo, fg = c.grey[3] }, -- Main header for plugin UIs (Lazy, Mason)
@@ -127,7 +129,6 @@ function M.get(c, o)
 
   -- Monochrome: collapse FlowKind groups to ~6 grey lightness tiers.
   if o.variant == "mono" then
-    theme.Normal = { fg = c.grey[10] }
     -- Tier 1: Keywords/constructors/classes
     theme.FlowKindKeyword = { fg = c.red, bold = true }
     theme.FlowKindConstructor = { fg = c.red, bold = true }
@@ -165,6 +166,8 @@ function M.get(c, o)
     theme.FlowKindReference = { fg = c.grey[8] }
     theme.FlowKindTypeParameter = { fg = c.grey[8] }
     theme.FlowKindType = { fg = c.light_blue }
+
+    theme.bibType = { fg = c.bracket }
   end
 
   return theme
